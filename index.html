@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TileMatrix 16x16 - Interactive Grid</title>
+    <meta name="description" content="A premium 16x16 interactive tile grid with real-time text output.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@500;700&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>TileMatrix <span class="version">v1.0</span></h1>
+            <p>16x16 Interactive Logic Grid</p>
+        </header>
+
+        <main>
+            <section class="grid-section">
+                <div id="grid-container" class="grid-container">
+                    <!-- Tiles will be generated here by JavaScript -->
+                </div>
+            </section>
+
+            <section class="output-section">
+                <div class="prediction-card">
+                    <div class="prediction-header">
+                        <h2>Neural Prediction</h2>
+                        <div id="prediction-result" class="prediction-value">?</div>
+                    </div>
+                    <div class="confidence-bar-container">
+                        <div id="confidence-bar" class="confidence-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="training-card">
+                    <div class="training-header">
+                        <h2>Train Network</h2>
+                        <button id="clear-btn" class="secondary-btn small-btn">Clear Grid</button>
+                    </div>
+                    <p class="training-subtitle">Label current pattern:</p>
+                    <div id="training-buttons" class="training-grid">
+                        <!-- Buttons 0-9 -->
+                    </div>
+                    <div class="training-status">
+                        <span>Loss: <span id="loss-value">0.0000</span></span>
+                    </div>
+                    <div class="auto-train-zone">
+                        <button id="auto-train-btn" class="secondary-btn">Batch Train Current (x50)</button>
+                        <button id="ingest-templates-btn" class="primary-btn" style="margin-top: 0.5rem">Ingest Template
+                            Knowledge (x1000)</button>
+                    </div>
+                </div>
+
+                <div class="system-card">
+                    <div class="system-header">
+                        <h2>Model System</h2>
+                    </div>
+                    <div class="system-controls">
+                        <button id="save-btn" class="primary-btn">Save Progress</button>
+                        <button id="reset-nn-btn" class="danger-btn">Reset Weights</button>
+                    </div>
+                    <p class="status-tip">Auto-saves to browser storage</p>
+                </div>
+
+                <div class="output-header">
+                    <h2>Live Matrix Output</h2>
+                    <div class="controls">
+                        <button id="copy-btn" class="primary-btn">Copy Output</button>
+                    </div>
+                </div>
+                <div class="output-box">
+                    <pre id="text-output" class="jetbrains-mono">[]</pre>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Created by Antigravity AI</p>
+        </footer>
+    </div>
+    <script src="templates.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
